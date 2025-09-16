@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCottage - Website Cost Breakdown</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #f5f9f1, #e8f4e6);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-bar {
+            background: #1b5e20;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        h1, h2, h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .cost-table th, .cost-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .cost-table th {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        .cost-table tr:hover {
+            background-color: #f9fdf8;
+        }
+        
+        .category-header {
+            background-color: #2e7d32 !important;
+            color: white !important;
+            font-size: 1.1rem;
+        }
+        
+        .total-row {
+            font-weight: bold;
+            background-color: #c8e6c9 !important;
+            font-size: 1.1rem;
+        }
+        
+        .total-row td {
+            border-top: 2px solid #2e7d32;
+            border-bottom: none !important;
+        }
+        
+        .note {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #4caf50;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #2e7d32;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-print {
+            background: #757575;
+        }
+        
+        .btn-print:hover {
+            background: #424242;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            border-top: 1px solid #e0e0e0;
+            background: #f5f5f5;
+        }
+        
+        @media (max-width: 768px) {
+            .cost-table {
+                font-size: 0.9rem;
+            }
+            
+            .cost-table th, .cost-table td {
+                padding: 10px;
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .actions, .btn {
+                display: none;
+            }
+            
+            .cost-table {
+                box-shadow: none;
+            }
+        }
+        
+        .highlight {
+            background-color: #fff8e1;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .package-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .benefit {
+            text-align: center;
+            padding: 20px;
+            background: #f1f8e9;
+            border-radius: 10px;
+        }
+        
+        .benefit i {
+            font-size: 2.5rem;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-leaf"></i> GreenCottage
+            </div>
+            <h1>Website Development Cost Breakdown</h1>
+            <p>Professional website package for GreenCottage Restaurant</p>
+            <div class="contact-bar">
+                <p><i class="fas fa-map-marker-alt"></i> Ratado, Siaya County | <i class="fas fa-envelope"></i> info@greencottage.co.ke</p>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="section">
+                <h2>Website Package Overview</h2>
+                <p>This proposal includes everything needed to establish a professional online presence for GreenCottage Restaurant, including a custom website, hosting, and ongoing support.</p>
+                
+                <div class="package-benefits">
+                    <div class="benefit">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile-Friendly</h3>
+                        <p>Looks great on all devices</p>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Online Orders</h3>
+                        <p>Direct ordering system</p>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-truck"></i>
+                        <h3>Delivery Integration</h3>
+                        <p>SMS/WhatsApp/M-Pesa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Cost Breakdown</h2>
+                <p>Detailed pricing for the complete website development package</p>
+                
+                <table class="cost-table">
+                    <tr class="category-header">
+                        <td colspan="3">🍽️ STARTERS (Essential Features)</td>
+                    </tr>
+                    <tr>
+                        <th>Item</th>
+                        <th>Description</th>
+                        <th>Cost (KSh)</th>
+                    </tr>
+                    <tr>
+                        <td>Domain (.co.ke)</td>
+                        <td>GreenCottage.co.ke (1 year registration)</td>
+                        <td>1,200</td>
+                    </tr>
+                    <tr>
+                        <td>Hosting</td>
+                        <td>Truehost Kenya (Unlimited bandwidth)</td>
+                        <td>6,000/yr</td>
+                    </tr>
+                    <tr>
+                        <td>SSL Certificate</td>
+                        <td>Secure HTTPS (Inclusive with hosting)</td>
+                        <td>On hosting</td>
+                    </tr>
+                    <tr>
+                        <td>Custom Email</td>
+                        <td>Professional emails (info@, orders@, etc.)</td>
+                        <td>1,500/yr</td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">🍷 MAIN COURSE (Core Website)</td>
+                    </tr>
+                    <tr>
+                        <th>Item</th>
+                        <th>Description</th>
+                        <th>Cost (KSh)</th>
+                    </tr>
+                    <tr>
+                        <td>Custom Design</td>
+                        <td>Restaurant-themed, mobile-first layout</td>
+                        <td>8,800</td>
+                    </tr>
+                    <tr>
+                        <td>Menu & Order System</td>
+                        <td>SMS/WhatsApp/M-Pesa integration</td>
+                        <td>7,000</td>
+                    </tr>
+                    <tr>
+                        <td>SEO</td>
+                        <td>Ranked top on Google search</td>
+                        <td>Bonus Service</td>
+                    </tr>
+                    
+                    <tr class="category-header">
+                        <td colspan="3">🍰 DESSERTS (Boosters)</td>
+                    </tr>
+                    <tr>
+                        <th>Item</th>
+                        <th>Description</th>
+                        <th>Cost (KSh)</th>
+                    </tr>
+                    <tr>
+                        <td>Google My Business</td>
+                        <td>SEO setup & verification</td>
+                        <td>Bonus Service</td>
+                    </tr>
+                    <tr>
+                        <td>Social Media Links</td>
+                        <td>Instagram/TikTok feed integration</td>
+                        <td>Bonus Service</td>
+                    </tr>
+                    <tr>
+                        <td>Content Management</td>
+                        <td>Easy menu updates</td>
+                        <td>Bonus Service</td>
+                    </tr>
+                    
+                    <tr class="total-row">
+                        <td colspan="2">TOTAL INITIAL COST</td>
+                        <td>KSh 25,000</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">Annual Renewal (Domain + Hosting + Email)</td>
+                        <td>KSh 8,700/yr</td>
+                    </tr>
+                </table>
+                <h2 class="pay">Payment</h2>
+                <p>A  deposit is required to start the project, with the balance due upon completion and before the website goes live.</p>
+                <P>Website to go live on next five days of Start</P>
+                <h3>Payment Done On Send money 0743869564 - Nelson Were.</h3>
+
+                
+                <div class="note">
+                    <p><i class="fas fa-info-circle"></i> <strong>Note:</strong> The SEO service, Google My Business setup, social media integration, and content management system are included as bonus services at no additional cost with this package.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>What's Included in the Package</h2>
+                <ul>
+                    <li>Fully responsive website that works on all devices</li>
+                    <li>Online menu with categories and pricing</li>
+                    <li>Integrated ordering system with SMS/WhatsApp notifications</li>
+                    <li>M-Pesa payment integration</li>
+                    <li>Professional email addresses (info@, orders@, etc.)</li>
+                    <li>Google Maps integration for easy directions</li>
+                    <li>Photo gallery to showcase your dishes</li>
+                    <li>Social media integration</li>
+                    <li>Basic SEO setup</li>
+                    <li>Google My Business registration</li>
+                    <li>1 year of technical support</li>
+                </ul>
+                <h2></h2>
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print for PDF
+                </button>
+                <a href="https://nelsonfrank516.github.io/Abillas/" class="btn" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> View Sample Website
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>GreenCottage Restaurant • Ratado, Siaya County</p>
+            <p>© 2023 GreenCottage. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript to enhance functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to table rows
+            const tableRows = document.querySelectorAll('.cost-table tr');
+            tableRows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(-20px)';
+                row.style.transition = `all 0.5s ease ${index * 0.05}s`;
+                
+                setTimeout(() => {
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateX(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
